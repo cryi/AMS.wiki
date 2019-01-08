@@ -1,0 +1,52 @@
+```
+== AMS CONFIGURATOR ==
+
+Usage:
+    -h|--help                           Displays this help message.
+
+    -dau|--disable-auto-update          Removes auto update from cron job
+    
+    --user=[user]                       Creates user if not exists and starts docker from this user. (docker rights are asigned automatically)
+    --node=[node type]                  Defines type of node to manage
+    --stop                              Stops masternode
+
+    -f|--full                           Runs all of the commands below.
+
+    -sd|--setup-dependencies            Installs masternode dependencies
+    -gd|--grant-docker                  Adds CURRENT user into docker group, so you can control docker without sudo and autoupdate node
+                                        # In case of --full arg, can be disabled by -dau
+    -gd=[user]|--grant-docker=[user]    Adds SPECIFIC user into docker group, so you can control docker without sudo and autoupdate
+                                        # In case of --full arg, can be disabled by -dau
+    
+    -b|--build                          Builds masternode based on node service definition 
+
+    -nc|--no-cache                      Affects MN build
+    -s|--start                          Starts masternode
+    -r|--restart                        Restarts masternode
+    
+    -un|--update-node                   Updates core binary for masternode (through docker rebuild)
+    -us|--update-service                Updates service definitions for masternode
+    -uc|--update-configurator           Updates this configurator
+
+    -rp|--restore-permissions           Restores required chmod +x and directory permissions
+    -i|--node-info                      Prints node version
+    -au|--auto-update                   Adds cron job for auto update
+                                        * assigns docker rights for current user
+    -au=[user]|--auto-update=[user]     Adds cron job for auto update to SPECIFIC user crontable
+                                        * assigns docker rights for SPECIFIC user
+                                        * same as --user=[user] --auto-update 
+
+    EXAMPLES:
+    # setup as root
+    1. setup as root with autoupdate
+    sh configurator -f
+    2. setup as root, running on [user] with autoupdate
+    sh configurator -f --user=[user]
+
+    # setup as non root (requires sudo)
+    1. setup as non root for current user with autoupdate
+    sudo sh configurator -f
+    2. setup as non root, running on [user] with full auto update autoupdate
+    sudo sh configurator -f --user=[user] --aul=2
+
+```
