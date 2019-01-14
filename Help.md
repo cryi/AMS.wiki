@@ -1,5 +1,5 @@
 ```
-== AMS CONFIGURATOR ==
+                    == Automated Masternode Setup ==
 
 Usage:
     -h|--help                           Displays this help message.
@@ -9,6 +9,8 @@ Usage:
     --user=[user]                       Creates user if not exists and starts docker from this user. (docker rights are asigned automatically)
     --node=[node type]                  Defines type of node to manage
     --stop                              Stops masternode
+    -se=[env_var]|--set-env=[env_var]   Sets masternode env variable (Refer to per coin docs)
+    -sp=[param]|--set-parameter=[param] Sets masternode parameter (Refer to per coin docs)
 
     -f|--full                           Runs all of the commands below.
 
@@ -22,11 +24,11 @@ Usage:
 
     -nc|--no-cache                      Affects MN build
     -s|--start                          Starts masternode
-    -r|--restart                        Restarts masternode
+    -r|--restart                        Restarts masternode (same as start + --force-recreate)
     
     -un|--update-node                   Updates core binary for masternode (through docker rebuild)
     -us|--update-service                Updates service definitions for masternode
-    -uc|--update-configurator           Updates this configurator
+    -uc|--update-ams           Updates this ams
 
     -rp|--restore-permissions           Restores required chmod +x and directory permissions
     -i|--node-info                      Prints node version
@@ -39,14 +41,13 @@ Usage:
     EXAMPLES:
     # setup as root
     1. setup as root with autoupdate
-    sh configurator -f
+    ./ams -f
     2. setup as root, running on [user] with autoupdate
-    sh configurator -f --user=[user]
+    ./ams -f --user=[user]
 
     # setup as non root (requires sudo)
     1. setup as non root for current user with autoupdate
-    sudo sh configurator -f
+    sudo ./ams -f
     2. setup as non root, running on [user] with full auto update autoupdate
-    sudo sh configurator -f --user=[user] --aul=2
-
+    sudo ./ams -f --user=[user] --aul=2
 ```
