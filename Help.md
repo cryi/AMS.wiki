@@ -11,6 +11,9 @@ Usage:
     --stop                              Stops masternode
     -se=[env_var]|--set-env=[env_var]   Sets masternode env variable (Refer to per coin docs)
     -sp=[param]|--set-parameter=[param] Sets masternode parameter (Refer to per coin docs)
+    --bind=[binding]                    Sets binding for specified port. 
+                                        E.g.: --bind=127.0.0.1:3000:30305 # binds port 30305 from node to ip 127.0.0.1 port 3000
+    --ams-branch=[branch]               Selets branch from AMS repository
 
     -f|--full                           Runs all of the commands below.
 
