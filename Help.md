@@ -1,5 +1,5 @@
 ```
-                    == Automated Masternode Setup ==
+                    == AUTONOMOUS MASTERNODE SYSTEM ==
 
 Usage:
     -h|--help                           Displays this help message.
